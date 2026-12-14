@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0f0d0b;
+  --bg-velvet: #181410;
+  --bg-sogan: #3d2616;
+  --gold-primary: #d4af37;
+  --gold-champagne: #e8d08c;
+  --gold-muted: rgba(212, 175, 55, 0.25);
+  --text-ivory: #f5efe6;
+  --text-sand: #b8aca0;
+  --ease-wayang: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #0f0d0b;
+  color: #f5efe6;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #0f0d0b;
+  color: #f5efe6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Lock scroll while opening gate doors are closed */
+body.gate-locked {
+  overflow: hidden;
+  height: 100dvh;
+}
+
+/* Custom subtle obsidian-gold scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0d0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.55);
+}
+
+@layer components {
+  /* Reserved strictly for functional UI: inputs, bank cards, floating nav, modals */
+  .glass-majapahit {
+    background-color: rgba(24, 20, 16, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+  }
+
+  .btn-gold-foil {
+    background: linear-gradient(135deg, #b88a22 0%, #e8d08c 50%, #c59b27 100%);
+    color: #0f0d0b;
+    font-weight: 600;
+    transition: transform 0.35s var(--ease-wayang),
+      box-shadow 0.35s var(--ease-wayang),
+      filter 0.35s var(--ease-wayang);
+    box-shadow: 0 8px 28px rgba(184, 138, 34, 0.32),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .btn-gold-foil:hover {
+    filter: brightness(1.06);
+    box-shadow: 0 12px 34px rgba(212, 175, 55, 0.45),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    transform: translateY(-1px);
+  }
+
+  .btn-gold-foil:active {
+    transform: translateY(0px) scale(0.985);
+  }
+
+  .btn-gold-outline {
+    background: rgba(15, 13, 11, 0.45);
+    border: 1px solid rgba(212, 175, 55, 0.42);
+    color: #e8d08c;
+    transition: background-color 0.35s var(--ease-wayang),
+      border-color 0.35s var(--ease-wayang),
+      color 0.35s var(--ease-wayang);
+  }
+
+  .btn-gold-outline:hover {
+    background: rgba(212, 175, 55, 0.14);
+    border-color: #d4af37;
+    color: #f5efe6;
+  }
+
+  .text-gold-foil {
+    background: linear-gradient(135deg, #c59b27 0%, #f5e2a8 48%, #b88a22 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .gold-hairline {
+    background: linear-gradient(
+      90deg,
+      rgba(212, 175, 55, 0) 0%,
+      rgba(212, 175, 55, 0.42) 50%,
+      rgba(212, 175, 55, 0) 100%
+    );
+  }
+
+  .gold-hairline-vertical {
+    background: linear-gradient(
+      180deg,
+      rgba(212, 175, 55, 0) 0%,
+      rgba(212, 175, 55, 0.38) 50%,
+      rgba(212, 175, 55, 0) 100%
+    );
+  }
+
+  .editorial-shadow {
+    text-shadow: 0 2px 18px rgba(15, 13, 11, 0.85);
+  }
+}
+
+/* Global subtle SVG film grain overlay */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
